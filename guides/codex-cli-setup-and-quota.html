@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OpenAI Codex CLI / IDE 安装配置与额度超限排查实战教程 - AIPayK</title>
+  <meta name="description" content="手把手介绍 OpenAI Codex CLI 全局安装、ChatGPT Plus/Pro 账号 OAuth 授权登录、以及日常开发中出现周期额度超限的排查与节省技巧。">
+  <meta name="keywords" content="Codex CLI安装,OpenAI Codex教程,Codex额度不够怎么办,Codex代充,Codex点数充值,AIPayK">
+  <link rel="canonical" href="https://aipayk.com/guides/codex-cli-setup-and-quota.html">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "OpenAI Codex CLI / IDE 安装配置、账号授权与额度排查实战教程",
+    "author": { "@type": "Organization", "name": "AIPayK" },
+    "publisher": { "@type": "Organization", "name": "AIPayK", "url": "https://aipayk.com/" },
+    "datePublished": "2026-12-14",
+    "mainEntityOfPage": "https://aipayk.com/guides/codex-cli-setup-and-quota.html"
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">A</span>
+        <span>AIPayK 科普选型中心</span>
+      </a>
+      <nav aria-label="主导航">
+        <ul class="nav-links">
+          <li><a href="/">首页</a></li>
+          <li><a href="/guides/codex-credits-vs-plus.html">Codex 选型</a></li>
+          <li><a href="/guides/chatgpt-pro-5x-20x-benchmark.html">5X vs 20X</a></li>
+          <li><a class="nav-shop" href="https://shop.aipayk.com/" target="_blank" rel="noopener">进入自助商城</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-wrap">
+    <div class="breadcrumb"><a href="/">首页</a> &gt; 深度指南 &gt; Codex CLI 安装与排查</div>
+    <article class="article-card">
+      <h1>OpenAI Codex CLI / IDE 安装配置与额度超限排查实战教程</h1>
+      <div class="article-meta">发布于 2026-12-14 ｜ 适用对象：macOS / Linux / Windows WSL2 开发者</div>
+
+      <p>OpenAI Codex CLI 可以直接在本地项目终端读写代码、跑单元测试和自动修复报错，配合 ChatGPT Plus / Pro 订阅即可免 API 密钥开箱使用。下面整理了标准接入步骤与高频排查要点。</p>
+
+      <h2>一、本地安装与登录步骤</h2>
+      <p>确保本机已安装 <strong>Node.js 20 LTS</strong> 及以上版本（Windows 推荐在 WSL2 内执行），随后全局安装官方包：</p>
+      <pre role="region" aria-label="安装与启动命令" tabindex="0"><code>npm install -g @openai/codex
+codex --version
+codex</code></pre>
+      <p>首次启动后选择 <strong>Sign in with ChatGPT</strong>，在弹出的浏览器页面里登录已开通 Plus / Pro 订阅的账号完成 OAuth 授权，回到终端即可开始当前目录的编码任务。</p>
+
+      <h2>二、高频问题排查清单</h2>
+      <h3>1. 明明刚开通或续费了 Plus，Codex 仍提示无权限或旧额度？</h3>
+      <ul>
+        <li>先在浏览器打开 ChatGPT 网页端确认左下角订阅标识已变为 <code>Plus</code> 或 <code>Pro</code>；</li>
+        <li>在终端里重新执行退出并重新发起一次 ChatGPT OAuth 登录，刷新本地会话令牌即可。</li>
+      </ul>
+
+      <h3>2. 为什么跑几次大型任务后很快触达周期额度上限？</h3>
+      <ul>
+        <li><strong>避免全仓扫描</strong>：在项目根目录维护清晰的 <code>AGENTS.md</code> 与忽略目录指引，防止 Agent 反复读取庞大的构建产物与日志目录；</li>
+        <li><strong>拆小任务颗粒度</strong>：大型重构先让它定位文件与出方案，确认后再动手改文件；</li>
+        <li><strong>弹性扩容</strong>：如果临时项目密集超出内置额度，可以直接按需补充 <strong>Codex 点数</strong>，比整月切换高价套餐更省钱。</li>
+      </ul>
+
+      <div class="cta-banner">
+        <div>
+          <strong>Codex 周期额度见底或 Plus 待续费？</strong>
+          <p>支持 Codex 250 / 500 / 1000 / 2500 点自助卡密充值与 ChatGPT Plus 免密直充。</p>
+        </div>
+        <a class="btn btn-primary" href="https://shop.aipayk.com/item/510" target="_blank" rel="noopener">立即补充 Codex 点数 →</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>© 2026 AIPayK（aipayk.com）｜ 客服 QQ：1901690820</div>
+      <div class="footer-links">
+        <a href="/">返回首页</a>
+        <a href="https://shop.aipayk.com/" target="_blank" rel="noopener">自助商城</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

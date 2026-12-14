@@ -1,17 +1,6 @@
 (function () {
   var QQ_NUM = '1901690820';
 
-  function isMobile() {
-    return /Android|iPhone|iPad|iPod|Mobile|MicroMessenger|QQ\//i.test(navigator.userAgent || '');
-  }
-
-  function getQqHref() {
-    if (isMobile()) {
-      return 'mqqwpa://im/chat?chat_type=wpa&uin=' + QQ_NUM + '&version=1&src_type=web';
-    }
-    return 'tencent://message/?uin=' + QQ_NUM + '&Site=AIPayK&Menu=yes';
-  }
-
   function copyQqNumber() {
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(QQ_NUM).catch(function () {});
@@ -30,12 +19,12 @@
     } catch (e) {}
   }
 
-  function createQqSvg() {
+  function createQqSvg(size) {
     var ns = 'http://www.w3.org/2000/svg';
     var svg = document.createElementNS(ns, 'svg');
     svg.setAttribute('viewBox', '0 0 24 24');
-    svg.setAttribute('width', '20');
-    svg.setAttribute('height', '20');
+    svg.setAttribute('width', String(size || 20));
+    svg.setAttribute('height', String(size || 20));
     svg.setAttribute('aria-hidden', 'true');
     svg.setAttribute('fill', 'currentColor');
 
@@ -48,30 +37,20 @@
     return svg;
   }
 
-  var toastTimer = null;
-  function showToast() {
-    var toast = document.getElementById('aipayk-qq-toast');
-    if (!toast) return;
-    toast.classList.add('is-visible');
-    if (toastTimer) clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () {
-      toast.classList.remove('is-visible');
-    }, 3500);
-  }
-
   function mount() {
     if (!document.body || document.getElementById('aipayk-qq-float')) return;
 
-    var link = document.createElement('a');
-    link.id = 'aipayk-qq-float';
-    link.className = 'qq-float-btn';
-    link.href = getQqHref();
-    link.title = '点击唤起 QQ 对话（客服 QQ：' + QQ_NUM + '）';
-    link.setAttribute('aria-label', '点击联系 QQ 客服 ' + QQ_NUM);
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = 'aipayk-qq-float';
+    btn.className = 'qq-float-btn';
+    btn.title = '点击查看客服 QQ 号（' + QQ_NUM + '）';
+    btn.setAttribute('aria-label', '查看客服 QQ 号 ' + QQ_NUM);
+    btn.setAttribute('aria-expanded', 'false');
 
     var iconWrap = document.createElement('span');
     iconWrap.className = 'qq-float-icon';
-    iconWrap.appendChild(createQqSvg());
+    iconWrap.appendChild(createQqSvg(20));
 
     var textWrap = document.createElement('span');
     textWrap.className = 'qq-float-text';
@@ -82,24 +61,128 @@
     textWrap.appendChild(titleEl);
     textWrap.appendChild(subEl);
 
-    link.appendChild(iconWrap);
-    link.appendChild(textWrap);
+    btn.appendChild(iconWrap);
+    btn.appendChild(textWrap);
 
-    var toast = document.createElement('div');
-    toast.id = 'aipayk-qq-toast';
-    toast.className = 'qq-toast';
-    toast.setAttribute('role', 'status');
-    toast.setAttribute('aria-live', 'polite');
-    toast.textContent = '正在唤起 QQ 对话，已复制客服 QQ：' + QQ_NUM + '（未弹出请直接搜索添加）';
+    var card = document.createElement('div');
+    card.id = 'aipayk-qq-card';
+    card.className = 'qq-popover';
+    card.setAttribute('role', 'dialog');
+    card.setAttribute('aria-label', 'AIPayK 专属 QQ 客服');
 
-    link.addEventListener('click', function () {
-      link.href = getQqHref();
+    var head = document.createElement('div');
+    head.className = 'qq-popover-head';
+
+    var brand = document.createElement('div');
+    brand.className = 'qq-popover-brand';
+    var badge = document.createElement('span');
+    badge.className = 'qq-popover-badge';
+    badge.appendChild(createQqSvg(16));
+    var brandTitle = document.createElement('strong');
+    brandTitle.textContent = 'AIPayK 专属 QQ 客服';
+    brand.appendChild(badge);
+    brand.appendChild(brandTitle);
+
+    var closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.className = 'qq-popover-close';
+    closeBtn.setAttribute('aria-label', '关闭客服浮窗');
+    closeBtn.textContent = '×';
+
+    head.appendChild(brand);
+    head.appendChild(closeBtn);
+
+    var numBox = document.createElement('div');
+    numBox.className = 'qq-popover-numbox';
+    var numLabel = document.createElement('div');
+    numLabel.className = 'qq-popover-label';
+    numLabel.textContent = '客服 QQ 号';
+    var numVal = document.createElement('div');
+    numVal.className = 'qq-popover-num';
+    numVal.textContent = QQ_NUM;
+    var numSub = document.createElement('div');
+    numSub.className = 'qq-popover-sub';
+    numSub.textContent = '已开放免验证添加，搜号直达客服';
+    numBox.appendChild(numLabel);
+    numBox.appendChild(numVal);
+    numBox.appendChild(numSub);
+
+    var statusEl = document.createElement('div');
+    statusEl.id = 'aipayk-qq-status';
+    statusEl.className = 'qq-popover-status';
+    statusEl.setAttribute('role', 'status');
+    statusEl.setAttribute('aria-live', 'polite');
+    statusEl.textContent = '✓ 已复制 QQ 号，请打开 QQ 搜索添加';
+
+    var copyBtn = document.createElement('button');
+    copyBtn.type = 'button';
+    copyBtn.id = 'aipayk-qq-copy-btn';
+    copyBtn.className = 'qq-popover-copy';
+    copyBtn.textContent = '一键复制 QQ 号';
+
+    card.appendChild(head);
+    card.appendChild(numBox);
+    card.appendChild(statusEl);
+    card.appendChild(copyBtn);
+
+    function triggerCopyFeedback() {
       copyQqNumber();
-      showToast();
+      statusEl.textContent = '✓ 已复制 QQ 号，请打开 QQ 搜索添加';
+      statusEl.classList.add('is-active');
+    }
+
+    function openCard() {
+      card.classList.add('is-open');
+      btn.setAttribute('aria-expanded', 'true');
+      triggerCopyFeedback();
+    }
+
+    function closeCard() {
+      card.classList.remove('is-open');
+      btn.setAttribute('aria-expanded', 'false');
+    }
+
+    btn.addEventListener('click', function (ev) {
+      ev.stopPropagation();
+      if (card.classList.contains('is-open')) {
+        closeCard();
+      } else {
+        openCard();
+      }
     });
 
-    document.body.appendChild(link);
-    document.body.appendChild(toast);
+    copyBtn.addEventListener('click', function (ev) {
+      ev.stopPropagation();
+      triggerCopyFeedback();
+      copyBtn.textContent = '✓ 已复制 ' + QQ_NUM;
+      setTimeout(function () {
+        copyBtn.textContent = '一键复制 QQ 号';
+      }, 2000);
+    });
+
+    closeBtn.addEventListener('click', function (ev) {
+      ev.stopPropagation();
+      closeCard();
+    });
+
+    card.addEventListener('click', function (ev) {
+      ev.stopPropagation();
+    });
+
+    document.addEventListener('click', function () {
+      if (card.classList.contains('is-open')) {
+        closeCard();
+      }
+    });
+
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape' && card.classList.contains('is-open')) {
+        closeCard();
+      }
+    });
+
+    document.body.appendChild(card);
+    document.body.appendChild(btn);
   }
 
   if (document.readyState === 'loading') {

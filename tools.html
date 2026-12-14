@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 订阅成本折算与 Codex 档位工具箱 | AIPayK</title>
+  <meta name="description" content="纯前端免费实用的 AI 充值辅助工具箱：包含 ChatGPT 订阅汇率及虚拟卡成本折算器、Codex 编程额度与档位推荐计算器、常见支付报错排查速查。">
+  <link rel="canonical" href="https://aipayk.com/tools.html">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">A</span>
+        <span>AIPayK</span>
+      </a>
+      <nav aria-label="主导航">
+        <ul class="nav-links">
+          <li><a href="/">首页</a></li>
+          <li><a href="/products.html">全部产品</a></li>
+          <li><a class="is-active" href="/tools.html">实用工具</a></li>
+          <li><a href="/#guides">选型指南</a></li>
+          <li><a href="/#faq">常见问题</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-btn-ghost" href="https://shop.aipayk.com/user/index/query" target="_blank" rel="noopener">查询订单</a>
+        <a class="nav-shop" href="https://shop.aipayk.com/" target="_blank" rel="noopener">进入商城 →</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="saas-hero" style="padding-block: 44px 36px;">
+      <div class="wrap saas-hero-inner">
+        <div class="status-pill">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>纯前端本地运算 · 不收集任何账号信息</span>
+        </div>
+        <h1>
+          AI 充值与额度实用工具箱
+          <span class="hero-gradient">算清成本再下单，选对档位不浪费</span>
+        </h1>
+        <p class="saas-hero-sub" style="margin-bottom: 10px;">
+          聚合真实到手价折算器、Codex 额度需求推荐器与常见报错排查速查，帮助你一分钟确定最优升级方案。
+        </p>
+      </div>
+    </section>
+
+    <section class="saas-section">
+      <div class="wrap">
+        <div class="tool-grid">
+          <section class="tool-card" aria-labelledby="calc-title">
+            <h2 id="calc-title">1. 官方自付 vs 直充成本折算器</h2>
+            <p class="tool-desc">直观对比自己找虚拟信用卡/礼品卡订阅的隐性开卡折损，与 AIPayK 免密直充真实成本差距。</p>
+
+            <div class="field-group">
+              <label for="calc-plan">对比官方订阅档位</label>
+              <select id="calc-plan" class="field-select">
+                <option value="20|120.45|https://shop.aipayk.com/item/51">ChatGPT Plus（官方 $20/月 · 直充参考 ¥120.45）</option>
+                <option value="100|654.50|https://shop.aipayk.com/item/267">ChatGPT Pro 5X（官方 $100/月 · 直充参考 ¥654.50）</option>
+                <option value="200|1089.00|https://shop.aipayk.com/item/268">ChatGPT Pro 20X（官方 $200/月 · 直充参考 ¥1,089.00）</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="calc-rate">人民币对美元参考汇率</label>
+              <input id="calc-rate" class="field-input" type="number" step="0.01" value="7.25" min="5" max="10">
+            </div>
+
+            <div class="field-group">
+              <label for="calc-fee">虚拟卡 / 礼品卡综合损耗率（开卡费 + 充值费 + 货币转换 %）</label>
+              <input id="calc-fee" class="field-input" type="number" step="0.5" value="8" min="0" max="40">
+            </div>
+
+            <div class="result-box" id="calc-result">正在计算成本对比...</div>
+          </section>
+
+          <section class="tool-card" aria-labelledby="rec-title">
+            <h2 id="rec-title">2. Codex 编程档位智能推荐</h2>
+            <p class="tool-desc">根据每周使用编码终端/IDE 的频次与项目并发度，推荐性价比最高的订阅或点数策略。</p>
+
+            <div class="field-group">
+              <label for="rec-days">每周高频使用 AI 编程天数</label>
+              <select id="rec-days" class="field-select">
+                <option value="light">偶尔写脚本 / 轻量问答（每周 0–1 天）</option>
+                <option value="mid" selected>日常开发 + 阶段性赶工（每周 2–3 天）</option>
+                <option value="heavy">全职程序员 / 重度代码重构（每周 4–5 天）</option>
+                <option value="team">多仓库并发 Agent / 架构团队（每天高强度）</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="rec-limit">近期是否频繁遇到 Codex 周期限额中断？</label>
+              <select id="rec-limit" class="field-select">
+                <option value="no">基本够用，很少触发限制</option>
+                <option value="burst" selected>只有赶项目那几天会触发限制</option>
+                <option value="often">每周都中断好几次，影响工作流</option>
+              </select>
+            </div>
+
+            <div class="result-box" id="rec-result">正在生成推荐...</div>
+          </section>
+        </div>
+
+        <section class="tool-card" aria-labelledby="err-title">
+          <h2 id="err-title">3. 常见付款与使用报错速查</h2>
+          <p class="tool-desc">输入报错关键字或现象（如「被拒」「额度」「订单」「密码」），快速查看对应原因与规范解决路径。</p>
+
+          <div class="field-group">
+            <label for="err-search">关键词筛选</label>
+            <input id="err-search" class="field-input" type="search" placeholder="例如：your card was declined、额度打满、查卡密、账号密码...">
+          </div>
+
+          <div class="error-list" id="err-list">
+            <article class="error-item" data-keywords="card declined 银行卡 拒绝 付款失败 邮编">
+              <strong>报错：Your card was declined / 支付页面一直转圈无法扣款</strong>
+              <p>常见于国内银行卡或公共虚拟卡段被 Stripe 风控校验拦截（账单邮编/IP 地区不匹配）。建议避免多次高频重试触发账号风控，可直接选用 <a href="https://shop.aipayk.com/item/51" target="_blank" rel="noopener">免密支付宝直充通道</a> 一次性稳定激活。</p>
+            </article>
+            <article class="error-item" data-keywords="codex limit usage额度 超限 中断">
+              <strong>报错：Codex CLI / IDE 提示已达周期使用上限（Usage limit reached）</strong>
+              <p>Plus 订阅自带的 Codex 周期额度是共享池（IDE 与终端共用）。若是短期赶工打满，可补一单 <a href="https://shop.aipayk.com/item/510" target="_blank" rel="noopener">Codex 补充点数（250~2500点）</a>；若每周反复中断，建议升级 <a href="https://shop.aipayk.com/item/267" target="_blank" rel="noopener">Pro 5X 档位</a>。</p>
+            </article>
+            <article class="error-item" data-keywords="订单 查询 卡密 忘记 没收到">
+              <strong>问题：支付宝已付款，怎么找回我的卡密与自助激活网址？</strong>
+              <p>打开自助商城顶部的 <a href="https://shop.aipayk.com/user/index/query" target="_blank" rel="noopener">订单查询页</a>，输入下单时填写的联系方式（11 位以上手机号或识别码）即可随时调出完整卡密与订单状态。</p>
+            </article>
+            <article class="error-item" data-keywords="密码 安全 聊天记录 改密 2fa">
+              <strong>疑问：直充需要我提供 ChatGPT 登录密码或 2FA 密钥吗？</strong>
+              <p>不需要。正规免密直充全程不索要密码，只需你按自助站指引获取临时参数并配合卡密完成订阅，开通结束后你的历史对话和账号控制权 100% 归你本人。</p>
+            </article>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="dark-footer">
+    <div class="wrap">
+      <div class="dark-footer-top">
+        <div>
+          <div class="dark-brand">
+            <span class="brand-mark" aria-hidden="true">A</span>
+            <span>AIPayK</span>
+          </div>
+          <p>专注为国内开发者与高频用户提供清晰、安全、免密原号直充选型指南与高效自助购密通道。</p>
+          <p>唯一专属客服 QQ：<strong>1901690820</strong></p>
+        </div>
+        <div class="dark-col">
+          <h3>直充产品</h3>
+          <ul>
+            <li><a href="/products.html">全部产品与价格对比</a></li>
+            <li><a href="https://shop.aipayk.com/item/51" target="_blank" rel="noopener">ChatGPT Plus 30天直充</a></li>
+            <li><a href="https://shop.aipayk.com/item/510" target="_blank" rel="noopener">Codex 点数补充充值</a></li>
+            <li><a href="https://shop.aipayk.com/item/267" target="_blank" rel="noopener">GPT Pro 5X 官方直充</a></li>
+          </ul>
+        </div>
+        <div class="dark-col">
+          <h3>指南与工具</h3>
+          <ul>
+            <li><a href="/tools.html">成本折算与档位工具箱</a></li>
+            <li><a href="/guides/ios-vs-card-vs-direct-recharge.html">三种充值方式成本横评</a></li>
+            <li><a href="/guides/codex-credits-vs-plus.html">Codex 点数 vs 订阅选型</a></li>
+            <li><a href="/guides/codex-cli-setup-and-quota.html">Codex CLI 配置与限流排查</a></li>
+          </ul>
+        </div>
+        <div class="dark-col">
+          <h3>自助服务与支持</h3>
+          <ul>
+            <li><a href="https://shop.aipayk.com/" target="_blank" rel="noopener">前往 AIPayK 自助商城</a></li>
+            <li><a href="https://shop.aipayk.com/user/index/query" target="_blank" rel="noopener">自助查询订单与取卡密</a></li>
+            <li><a href="https://shop.aipayk.com/2FA.html" target="_blank" rel="noopener">在线 2FA 验证码工具</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="dark-footer-bottom">
+        <span>© 2026 AIPayK（aipayk.com）</span>
+        <span>客服 QQ：1901690820 ｜ 商城入口：shop.aipayk.com</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    var planEl = document.getElementById('calc-plan');
+    var rateEl = document.getElementById('calc-rate');
+    var feeEl = document.getElementById('calc-fee');
+    var calcOut = document.getElementById('calc-result');
+
+    function updateCalc() {
+      var parts = (planEl.value || '').split('|');
+      var usd = parseFloat(parts[0]) || 20;
+      var direct = parseFloat(parts[1]) || 120.45;
+      var url = parts[2] || 'https://shop.aipayk.com/';
+      var rate = parseFloat(rateEl.value) || 7.25;
+      var fee = parseFloat(feeEl.value) || 0;
+      var selfCost = usd * rate * (1 + fee / 100);
+      var diff = selfCost - direct;
+      var diffText = diff >= 0
+        ? ('比自行开卡直扣约省 <strong>¥' + diff.toFixed(2) + '</strong>，且免去银行卡被拒风控')
+        : ('与自行扣款差价仅 ¥' + Math.abs(diff).toFixed(2) + '，无需海外卡即可支付宝开通');
+      calcOut.innerHTML =
+        '<div>官方自付含损耗估算：<strong>¥' + selfCost.toFixed(2) + '</strong> ｜ AIPayK 直充参考价：<strong>¥' + direct.toFixed(2) + '</strong></div>' +
+        '<div style="margin-top:6px;">结论：' + diffText + ' → <a href="' + url + '" target="_blank" rel="noopener">查看对应直充通道</a></div>';
+    }
+
+    [planEl, rateEl, feeEl].forEach(function (el) {
+      el.addEventListener('input', updateCalc);
+      el.addEventListener('change', updateCalc);
+    });
+    updateCalc();
+
+    var daysEl = document.getElementById('rec-days');
+    var limitEl = document.getElementById('rec-limit');
+    var recOut = document.getElementById('rec-result');
+
+    function updateRec() {
+      var d = daysEl.value;
+      var l = limitEl.value;
+      var title = 'ChatGPT Plus 官方直充（¥120.45 起）';
+      var reason = '足以覆盖日常问答、代码辅助与轻中度 Codex 调试。';
+      var href = 'https://shop.aipayk.com/item/51';
+
+      if (d === 'light' && l === 'no') {
+        title = 'ChatGPT Go 月卡（¥31.90）或 Plus 30天（¥120.45 起）';
+        reason = '纯文本问答与轻量场景选 Go 最省钱；需使用 Codex CLI 建议选 Plus。';
+        href = 'https://shop.aipayk.com/item/152';
+      } else if (d === 'team' || (d === 'heavy' && l === 'often')) {
+        title = d === 'team' ? 'ChatGPT Pro 20X（¥1,089.00）' : 'ChatGPT Pro 5X（¥654.50）';
+        reason = '高频研发持续遭遇限流打断时，直接升 5X/20X 比反复加买点数更省时间与单位成本。';
+        href = d === 'team' ? 'https://shop.aipayk.com/item/268' : 'https://shop.aipayk.com/item/267';
+      } else if (l === 'burst' || l === 'often') {
+        title = 'ChatGPT Plus + 按需加购 Codex 点数（¥90.20 起）';
+        reason = '主力用 Plus 保持日常订阅，只在项目爆发期按需补充 250~2500 点 Codex 额度，综合成本最优。';
+        href = 'https://shop.aipayk.com/item/510';
+      }
+
+      recOut.innerHTML =
+        '<div>推荐方案：<strong>' + title + '</strong></div>' +
+        '<div style="margin-top:6px;">' + reason + ' → <a href="' + href + '" target="_blank" rel="noopener">直达对应商城通道</a></div>';
+    }
+
+    [daysEl, limitEl].forEach(function (el) {
+      el.addEventListener('change', updateRec);
+    });
+    updateRec();
+
+    var searchEl = document.getElementById('err-search');
+    var errItems = document.querySelectorAll('#err-list .error-item');
+    searchEl.addEventListener('input', function () {
+      var q = (searchEl.value || '').trim().toLowerCase();
+      errItems.forEach(function (item) {
+        var text = (item.textContent + ' ' + (item.getAttribute('data-keywords') || '')).toLowerCase();
+        if (!q || text.indexOf(q) !== -1) {
+          item.classList.remove('is-hidden');
+        } else {
+          item.classList.add('is-hidden');
+        }
+      });
+    });
+  })();
+  </script>
+  <script src="/qq-float.js" defer></script>
+</body>
+</html>

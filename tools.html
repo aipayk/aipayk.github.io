@@ -58,9 +58,9 @@
             <div class="field-group">
               <label for="calc-plan">对比官方订阅档位</label>
               <select id="calc-plan" class="field-select">
-                <option value="20|120.45|https://shop.aipayk.com/item/51">ChatGPT Plus（官方 $20/月 · 直充参考 ¥120.45）</option>
-                <option value="100|654.50|https://shop.aipayk.com/item/267">ChatGPT Pro 5X（官方 $100/月 · 直充参考 ¥654.50）</option>
-                <option value="200|1089.00|https://shop.aipayk.com/item/268">ChatGPT Pro 20X（官方 $200/月 · 直充参考 ¥1,089.00）</option>
+                <option value="20|125.93|https://shop.aipayk.com/item/51">ChatGPT Plus（官方 $20/月 · 直充参考 ¥125.93）</option>
+                <option value="100|684.25|https://shop.aipayk.com/item/267">ChatGPT Pro 5X（官方 $100/月 · 直充参考 ¥684.25）</option>
+                <option value="200|1138.50|https://shop.aipayk.com/item/268">ChatGPT Pro 20X（官方 $200/月 · 直充参考 ¥1,138.50）</option>
               </select>
             </div>
 
@@ -191,7 +191,7 @@
     function updateCalc() {
       var parts = (planEl.value || '').split('|');
       var usd = parseFloat(parts[0]) || 20;
-      var direct = parseFloat(parts[1]) || 120.45;
+      var direct = parseFloat(parts[1]) || 125.93;
       var url = parts[2] || 'https://shop.aipayk.com/';
       var rate = parseFloat(rateEl.value) || 7.25;
       var fee = parseFloat(feeEl.value) || 0;
@@ -218,20 +218,20 @@
     function updateRec() {
       var d = daysEl.value;
       var l = limitEl.value;
-      var title = 'ChatGPT Plus 官方直充（¥120.45 起）';
+      var title = 'ChatGPT Plus 官方直充（¥125.93 起）';
       var reason = '足以覆盖日常问答、代码辅助与轻中度 Codex 调试。';
       var href = 'https://shop.aipayk.com/item/51';
 
       if (d === 'light' && l === 'no') {
-        title = 'ChatGPT Go 月卡（¥31.90）或 Plus 30天（¥120.45 起）';
+        title = 'ChatGPT Go 月卡（¥33.35）或 Plus 30天（¥125.93 起）';
         reason = '纯文本问答与轻量场景选 Go 最省钱；需使用 Codex CLI 建议选 Plus。';
         href = 'https://shop.aipayk.com/item/152';
       } else if (d === 'team' || (d === 'heavy' && l === 'often')) {
-        title = d === 'team' ? 'ChatGPT Pro 20X（¥1,089.00）' : 'ChatGPT Pro 5X（¥654.50）';
+        title = d === 'team' ? 'ChatGPT Pro 20X（¥1,138.50）' : 'ChatGPT Pro 5X（¥684.25）';
         reason = '高频研发持续遭遇限流打断时，直接升 5X/20X 比反复加买点数更省时间与单位成本。';
         href = d === 'team' ? 'https://shop.aipayk.com/item/268' : 'https://shop.aipayk.com/item/267';
       } else if (l === 'burst' || l === 'often') {
-        title = 'ChatGPT Plus + 按需加购 Codex 点数（¥90.20 起）';
+        title = 'ChatGPT Plus + 按需加购 Codex 点数（¥94.30 起）';
         reason = '主力用 Plus 保持日常订阅，只在项目爆发期按需补充 250~2500 点 Codex 额度，综合成本最优。';
         href = 'https://shop.aipayk.com/item/510';
       }

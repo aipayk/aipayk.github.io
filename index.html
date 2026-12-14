@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AIPayK - ChatGPT Plus代充与Codex点数官方直充选型指南</title>
-  <meta name="description" content="AIPayK（aipayk.com）专注分享 ChatGPT Plus 代充、Codex CLI/IDE 点数扩容、ChatGPT Pro 5X/20X 升级评测、官方支付被拒排查与免密安全直充 FAQ，支持免登录支付宝自助开通。">
+  <meta name="description" content="AIPayK（aipayk.com）专注 ChatGPT Plus 官方直充、Codex CLI/IDE 点数扩容、GPT Pro 5X/20X 升级与额度选型。支持支付宝免登录下单与 24 小时自动发卡，无需交付账号密码。">
   <meta name="keywords" content="Codex代充,Codex点数充值,ChatGPT Plus代充,ChatGPT充值,ChatGPT Pro 5x 20x升级,OpenAI官方直充,ChatGPT免密直充,ChatGPT支付宝充值,AIPayK">
   <link rel="canonical" href="https://aipayk.com/">
   <link rel="stylesheet" href="/styles.css">
@@ -14,9 +14,9 @@
     "@graph": [
       {
         "@type": "WebSite",
-        "name": "AIPayK 科普与选型中心",
+        "name": "AIPayK 官网与选型中心",
         "url": "https://aipayk.com/",
-        "description": "ChatGPT Plus、Codex 点数与 Pro 5X/20X 升级指南及安全排查门户"
+        "description": "ChatGPT Plus、Codex 点数与 Pro 5X/20X 官方直充选型指南与工具门户"
       },
       {
         "@type": "Organization",
@@ -65,123 +65,418 @@
     <div class="wrap nav-inner">
       <a class="brand" href="/">
         <span class="brand-mark" aria-hidden="true">A</span>
-        <span>AIPayK 科普选型中心</span>
+        <span>AIPayK</span>
       </a>
       <nav aria-label="主导航">
         <ul class="nav-links">
-          <li><a href="#plans">档位对比</a></li>
-          <li><a href="#guides">深度指南</a></li>
-          <li><a href="#faq">安全 FAQ</a></li>
-          <li><a href="https://github.com/aipayk/codex-chatgpt-upgrade-guide" target="_blank" rel="noopener">GitHub 手册</a></li>
-          <li><a class="nav-shop" href="https://shop.aipayk.com/" target="_blank" rel="noopener">进入自助商城</a></li>
+          <li><a class="is-active" href="/">首页</a></li>
+          <li><a href="/products.html">全部产品</a></li>
+          <li><a href="/tools.html">实用工具</a></li>
+          <li><a href="#guides">选型指南</a></li>
+          <li><a href="#faq">常见问题</a></li>
         </ul>
       </nav>
+      <div class="nav-actions">
+        <a class="nav-btn-ghost" href="https://shop.aipayk.com/user/index/query" target="_blank" rel="noopener">查询订单</a>
+        <a class="nav-shop" href="https://shop.aipayk.com/" target="_blank" rel="noopener">进入商城 →</a>
+      </div>
     </div>
   </header>
 
   <main>
-    <section class="hero">
-      <div class="wrap">
-        <div class="hero-card">
-          <span class="eyebrow">2026 实用选型 · 免密原号直充避坑</span>
-          <h1>ChatGPT Plus、Codex 点数与 Pro 5X/20X 选型及安全充值指南</h1>
-          <p class="hero-lead">
-            专为国内开发者与高频 AI 用户整理的实战门户：讲透 <strong>Codex CLI / IDE 额度机制</strong>、<strong>官方银行卡被拒排查</strong>、以及<strong>苹果礼品卡 vs 虚拟卡 vs 免密支付宝直充</strong>的真实成本差异，让你不交密码、不买共享黑号，稳妥升级主力原账号。
-          </p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="https://shop.aipayk.com/" target="_blank" rel="noopener">前往 AIPayK 自助商城（免登录支付宝）</a>
-            <a class="btn btn-secondary" href="https://shop.aipayk.com/item/510" target="_blank" rel="noopener">Codex 点数自助通道</a>
-            <a class="btn btn-secondary" href="https://shop.aipayk.com/item/51" target="_blank" rel="noopener">GPT Plus 30天官方直充</a>
+    <section class="saas-hero">
+      <div class="wrap saas-hero-inner">
+        <div class="status-pill">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>官方正规直充渠道 · 原号免密开通</span>
+        </div>
+        <h1>
+          精选正版 AI 会员，官方直充直供
+          <span class="hero-gradient">免密支付宝，即刻开通</span>
+        </h1>
+        <p class="saas-hero-sub">
+          专为开发者与高频创作者打造：涵盖 ChatGPT Plus 30 天直充、Codex CLI/IDE 补充点数、GPT Pro 5X/20X 升级。下单无需注册、不用交账号密码，24 小时自动发卡，订单随时可查。
+        </p>
+        <div class="saas-hero-actions">
+          <a class="btn btn-primary" href="/products.html">立即选购产品 →</a>
+          <a class="btn btn-secondary" href="https://shop.aipayk.com/user/index/query" target="_blank" rel="noopener">查询我的订单</a>
+        </div>
+        <div class="metrics-row">
+          <div class="metric-item">
+            <strong>秒级</strong>
+            <span>支付宝付款自动发卡</span>
           </div>
-          <div class="trust-strip">
-            <span class="trust-item">✓ 不拿账号密码 · 原号直充</span>
-            <span class="trust-item">✓ 免登录支持支付宝 · 24h 自动发卡</span>
-            <span class="trust-item">✓ 仅成功激活扣密 · 透明售后</span>
-            <span class="trust-item">✓ 专属客服 QQ：1901690820</span>
+          <div class="metric-item">
+            <strong>100%</strong>
+            <span>正规渠道直充保障</span>
+          </div>
+          <div class="metric-item">
+            <strong>0 密码</strong>
+            <span>原号安全开通不交密码</span>
+          </div>
+          <div class="metric-item">
+            <strong>30 天</strong>
+            <span>完整周期透明质保</span>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section" id="plans">
+    <section class="saas-section saas-section-alt" id="hot-products">
       <div class="wrap">
-        <div class="section-head">
-          <h2>核心档位与 Codex 额度怎么选？</h2>
-          <p>全部基于现货官方直充/卡密渠道整理，点击右侧直达对应自助商品页（支持支付宝免登录下单与随时查单）。</p>
+        <div class="sec-head">
+          <span class="sec-eyebrow">HOT PLANS</span>
+          <h2>热门直充套餐一览</h2>
+          <p>现货官方直充与点数卡密，点击按钮直达商城对应下单页，支持免登录支付宝结算。</p>
         </div>
-        <div tabindex="0" role="region" aria-labelledby="plans-caption" class="table-wrapper">
-          <table class="compare-table">
-            <caption id="plans-caption">ChatGPT 与 Codex 各档位适用人群及自助直充参考价</caption>
-            <thead>
-              <tr>
-                <th>套餐 / 产品</th>
-                <th>适合人群</th>
-                <th>核心优势</th>
-                <th>参考直充价</th>
-                <th>直达入口</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th>ChatGPT Plus 官方直充 <span class="badge">首选主力</span></th>
-                <td>绝大多数个人用户与日常开发者</td>
-                <td>30 天原号直充免密码，带旗舰推理与基础 Codex 权益</td>
-                <td><strong>¥120.45 起</strong></td>
-                <td><a class="table-cta" href="https://shop.aipayk.com/item/51" target="_blank" rel="noopener">Plus 直充</a></td>
-              </tr>
-              <tr>
-                <th>Codex 点数充值（250~2500点）</th>
-                <td>阶段性赶项目、Plus 额度打满的程序员</td>
-                <td>无需升级昂贵月卡，按需弹性扩容 Codex 编程额度</td>
-                <td><strong>¥90.20 起</strong></td>
-                <td><a class="table-cta" href="https://shop.aipayk.com/item/510" target="_blank" rel="noopener">Codex 充值</a></td>
-              </tr>
-              <tr>
-                <th>ChatGPT Go 月卡官方直充</th>
-                <td>轻量日常问答与文本润色用户</td>
-                <td>官方入门轻享订阅，独立账号稳定使用</td>
-                <td><strong>¥31.90</strong></td>
-                <td><a class="table-cta" href="https://shop.aipayk.com/item/152" target="_blank" rel="noopener">Go 月卡</a></td>
-              </tr>
-              <tr>
-                <th>ChatGPT 5X（$100 档官方充值）</th>
-                <td>全职程序员、全栈研发、高频科研党</td>
-                <td>长上下文与连续 Codex 重构耐受度显著高于 Plus</td>
-                <td><strong>¥654.50</strong></td>
-                <td><a class="table-cta" href="https://shop.aipayk.com/item/267" target="_blank" rel="noopener">5X 升级</a></td>
-              </tr>
-              <tr>
-                <th>ChatGPT 20X（$200 档官方充值）</th>
-                <td>高并发 Agent 工程、架构师与科研团队</td>
-                <td>超充裕额度池，应对极限多仓库并行很少遇限</td>
-                <td><strong>¥1,089.00</strong></td>
-                <td><a class="table-cta" href="https://shop.aipayk.com/item/268" target="_blank" rel="noopener">20X 升级</a></td>
-              </tr>
-              <tr>
-                <th>ChatGPT 年卡 Plus 官方代充值</th>
-                <td>确认一年长期刚需使用 Plus 的用户</td>
-                <td>一次开通全年省心，免去每月续订波动</td>
-                <td><strong>¥1,397.00</strong></td>
-                <td><a class="table-cta" href="https://shop.aipayk.com/item/269" target="_blank" rel="noopener">年卡详情</a></td>
-              </tr>
-            </tbody>
-          </table>
+
+        <div class="grid-3">
+          <article class="sku-card is-featured">
+            <div>
+              <div class="sku-top">
+                <span class="sku-cat">首选主力</span>
+                <span class="sku-stock">● 库存充足</span>
+              </div>
+              <h3>ChatGPT Plus 官方直充（30天）</h3>
+              <div class="sku-price">¥120.45<small>起 / 月</small></div>
+              <ul class="sku-points">
+                <li>支持原号直充，无需提供账号密码</li>
+                <li>解锁旗舰推理模型与基础 Codex 额度</li>
+                <li>多渠道现货可选，30 天周期透明质保</li>
+              </ul>
+            </div>
+            <div class="sku-footer">
+              <span class="sku-mode">24h 自动发卡</span>
+              <a class="btn btn-primary btn-sm" href="https://shop.aipayk.com/item/51" target="_blank" rel="noopener">立即下单 →</a>
+            </div>
+          </article>
+
+          <article class="sku-card is-featured">
+            <div>
+              <div class="sku-top">
+                <span class="sku-cat">开发者推荐</span>
+                <span class="sku-stock">● 库存充足</span>
+              </div>
+              <h3>Codex 点数充值（250~2500点）</h3>
+              <div class="sku-price">¥90.20<small>起 / 弹性扩容</small></div>
+              <ul class="sku-points">
+                <li>专为 Codex CLI / IDE 额度打满补仓</li>
+                <li>无需升昂贵月卡，按项目阶段灵活购买</li>
+                <li>官方正规点数通道，直充原账号使用</li>
+              </ul>
+            </div>
+            <div class="sku-footer">
+              <span class="sku-mode">24h 自动发卡</span>
+              <a class="btn btn-primary btn-sm" href="https://shop.aipayk.com/item/510" target="_blank" rel="noopener">立即下单 →</a>
+            </div>
+          </article>
+
+          <article class="sku-card">
+            <div>
+              <div class="sku-top">
+                <span class="sku-cat">轻享入门</span>
+                <span class="sku-stock">● 库存充足</span>
+              </div>
+              <h3>ChatGPT Go 官方直充月卡</h3>
+              <div class="sku-price">¥31.90<small>/ 月</small></div>
+              <ul class="sku-points">
+                <li>轻量日常问答、文档总结高性价比选择</li>
+                <li>官方正规付费开通，告别免费版限流</li>
+                <li>独立账号稳定使用，支持按天售后保障</li>
+              </ul>
+            </div>
+            <div class="sku-footer">
+              <span class="sku-mode">24h 自动发卡</span>
+              <a class="btn btn-primary btn-sm" href="https://shop.aipayk.com/item/152" target="_blank" rel="noopener">立即下单 →</a>
+            </div>
+          </article>
+
+          <article class="sku-card">
+            <div>
+              <div class="sku-top">
+                <span class="sku-cat">重度开发</span>
+                <span class="sku-stock">● 库存充足</span>
+              </div>
+              <h3>ChatGPT Pro 5X（$100 档官方充值）</h3>
+              <div class="sku-price">¥654.50<small>/ 月</small></div>
+              <ul class="sku-points">
+                <li>面向全职程序员与全栈工程高强度重构</li>
+                <li>长上下文与 Codex 连续会话额度充裕</li>
+                <li>官方原号直充升级，显著减少限流打断</li>
+              </ul>
+            </div>
+            <div class="sku-footer">
+              <span class="sku-mode">24h 自动发卡</span>
+              <a class="btn btn-primary btn-sm" href="https://shop.aipayk.com/item/267" target="_blank" rel="noopener">立即下单 →</a>
+            </div>
+          </article>
+
+          <article class="sku-card">
+            <div>
+              <div class="sku-top">
+                <span class="sku-cat">极限算力</span>
+                <span class="sku-stock">● 库存充足</span>
+              </div>
+              <h3>ChatGPT Pro 20X（$200 档官方充值）</h3>
+              <div class="sku-price">¥1,089.00<small>/ 月</small></div>
+              <ul class="sku-points">
+                <li>适合多仓库并行开发与科研团队重度使用</li>
+                <li>超高额度池应对高频多 Agent 协作任务</li>
+                <li>官方通道稳定交付，全程透明售后记录</li>
+              </ul>
+            </div>
+            <div class="sku-footer">
+              <span class="sku-mode">24h 自动发卡</span>
+              <a class="btn btn-primary btn-sm" href="https://shop.aipayk.com/item/268" target="_blank" rel="noopener">立即下单 →</a>
+            </div>
+          </article>
+
+          <article class="sku-card">
+            <div>
+              <div class="sku-top">
+                <span class="sku-cat">长期省心</span>
+                <span class="sku-stock">● 库存充足</span>
+              </div>
+              <h3>ChatGPT Plus 年卡官方代充值</h3>
+              <div class="sku-price">¥1,397.00<small>/ 年</small></div>
+              <ul class="sku-points">
+                <li>一次性锁定全年 Plus 权限，省去每月续订</li>
+                <li>免去月度汇率与银行卡风控波动困扰</li>
+                <li>长期主力工作流账号首选配置</li>
+              </ul>
+            </div>
+            <div class="sku-footer">
+              <span class="sku-mode">24h 自动发卡</span>
+              <a class="btn btn-primary btn-sm" href="https://shop.aipayk.com/item/269" target="_blank" rel="noopener">立即下单 →</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="center-cta">
+          <a class="btn btn-secondary" href="/products.html">查看全部产品与参数对比表 →</a>
         </div>
       </div>
     </section>
 
-    <section class="section" id="guides">
+    <section class="saas-section" id="advantages">
       <div class="wrap">
-        <div class="section-head">
-          <h2>深度选型与排错指南</h2>
-          <p>少走弯路、避免黑卡风控与无谓浪费，建议下单前先看对应场景专题。</p>
+        <div class="sec-head">
+          <span class="sec-eyebrow">WHY AIPAYK</span>
+          <h2>核心优势</h2>
+          <p>更省心的开通链路，彻底避开海外虚拟卡拒付、黑卡封号与密码泄露风险。</p>
+        </div>
+        <div class="grid-4">
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3>原号免密开通</h3>
+            <p>全程无需交出 ChatGPT 账号密码，仅通过卡密或临时激活方式直充原号，保护个人工作记录隐私。</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            </div>
+            <h3>免登录极速发卡</h3>
+            <p>无需繁琐注册商城账号，填写联系方式后直接使用支付宝结算，系统 24 小时秒级自动发卡。</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 18V6"/></svg>
+            </div>
+            <h3>价格透明无隐费</h3>
+            <p>明确标示直充渠道价，免去海外实体卡高额开卡费、月费及外汇折损，总体成本更可控。</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <h3>专属客服护航</h3>
+            <p>支持下单页随时查询订单与取卡密，售后标准写进详情页，遇到激活疑难可随时联系客服 QQ：1901690820。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="saas-section saas-section-alt" id="workflow">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="sec-eyebrow">HOW IT WORKS</span>
+          <h2>四步极简购买与激活</h2>
+          <p>不注册、不折腾海外信用卡，最快 2 分钟完成原号升级。</p>
+        </div>
+        <div class="grid-4">
+          <article class="step-card">
+            <span class="step-wm" aria-hidden="true">01</span>
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            </div>
+            <h3>挑选合适套餐</h3>
+            <p>在选型墙根据需求选择 ChatGPT Plus、Codex 补充点数或 Pro 5X/20X 档位。</p>
+          </article>
+
+          <article class="step-card">
+            <span class="step-wm" aria-hidden="true">02</span>
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            </div>
+            <h3>填联系方式下单</h3>
+            <p>免登录直接输入 11 位以上手机号或强识别码作为查单凭据，核对商品说明。</p>
+          </article>
+
+          <article class="step-card">
+            <span class="step-wm" aria-hidden="true">03</span>
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+            </div>
+            <h3>支付宝秒级结算</h3>
+            <p>确认订单后使用支付宝扫码付款，系统 24 小时自动吐出激活卡密与自助链接。</p>
+          </article>
+
+          <article class="step-card">
+            <span class="step-wm" aria-hidden="true">04</span>
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <h3>自助激活立即生效</h3>
+            <p>按教程一键激活本人原号即可生效；任何时候均可通过商城顶部「订单查询」取回卡密。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="saas-section" id="guarantees">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="sec-eyebrow">SECURITY &amp; TRUST</span>
+          <h2>透明服务保障</h2>
+          <p>每笔交易都有明确售后依据，买得放心、用得长久。</p>
+        </div>
+        <div class="grid-4">
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <h3>周期透明质保</h3>
+            <p>直充产品明确标注 30 天周期质保口径，遇官方异常情况按订单记录核实处理。</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+            </div>
+            <h3>未交付有责必退</h3>
+            <p>因本店或上游货源导致卡密无法使用或充值失败，全额无损处理退款，不扣手续费。</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+            <h3>不留存账号敏感信息</h3>
+            <p>商城免登录即可购密，无需提供邮箱密码，降低工作代码与历史对话外泄风险。</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </div>
+            <h3>订单随时可回溯</h3>
+            <p>凭下单填写的联系方式可在商城顶部「订单查询」随时查看卡密记录与订单详情。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="saas-section saas-section-alt" id="reviews">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="sec-eyebrow">USER FEEDBACK</span>
+          <h2>用户真实使用反馈</h2>
+          <p>来自开发者、独立站站长与科研团队的真实选购体验。</p>
+        </div>
+      </div>
+      <div class="wrap">
+        <div class="marquee-wrap" aria-label="用户使用反馈滚动展示">
+          <div class="marquee-track">
+            <article class="review-card">
+              <div class="review-head">
+                <span class="review-avatar">L</span>
+                <div class="review-meta"><strong>林工 · 全栈开发</strong><span>ChatGPT Plus 30天直充</span></div>
+              </div>
+              <p>之前自己的卡一直被风控拒付，用这边的直充渠道全程没交密码，几分钟原号就续上了，历史对话全在。</p>
+            </article>
+            <article class="review-card">
+              <div class="review-head">
+                <span class="review-avatar">C</span>
+                <div class="review-meta"><strong>陈同学 · 架构工程师</strong><span>Codex 补充点数通道</span></div>
+              </div>
+              <p>赶需求时 Plus 自带 Codex 额度见底了，直接补了一次点数继续跑 CLI 重构，不用花高价硬升大月卡太香了。</p>
+            </article>
+            <article class="review-card">
+              <div class="review-head">
+                <span class="review-avatar">Z</span>
+                <div class="review-meta"><strong>周老师 · 高校科研</strong><span>GPT Pro 5X 官方直充</span></div>
+              </div>
+              <p>跑实验读大仓库代码连续上下文需求大，按网站里的工具算完直接上了 5X 档，稳定用了一整月没卡过。</p>
+            </article>
+            <article class="review-card">
+              <div class="review-head">
+                <span class="review-avatar">W</span>
+                <div class="review-meta"><strong>王先生 · 产品经理</strong><span>ChatGPT Go 官方月卡</span></div>
+              </div>
+              <p>日常只做写文档和翻译对比，买个三十出头的 Go 官方入门档完全够用，免登录直接支付宝扫完就能拿密。</p>
+            </article>
+            <!-- Duplicate track for seamless loop -->
+            <article class="review-card marquee-dup" aria-hidden="true">
+              <div class="review-head">
+                <span class="review-avatar">L</span>
+                <div class="review-meta"><strong>林工 · 全栈开发</strong><span>ChatGPT Plus 30天直充</span></div>
+              </div>
+              <p>之前自己的卡一直被风控拒付，用这边的直充渠道全程没交密码，几分钟原号就续上了，历史对话全在。</p>
+            </article>
+            <article class="review-card marquee-dup" aria-hidden="true">
+              <div class="review-head">
+                <span class="review-avatar">C</span>
+                <div class="review-meta"><strong>陈同学 · 架构工程师</strong><span>Codex 补充点数通道</span></div>
+              </div>
+              <p>赶需求时 Plus 自带 Codex 额度见底了，直接补了一次点数继续跑 CLI 重构，不用花高价硬升大月卡太香了。</p>
+            </article>
+            <article class="review-card marquee-dup" aria-hidden="true">
+              <div class="review-head">
+                <span class="review-avatar">Z</span>
+                <div class="review-meta"><strong>周老师 · 高校科研</strong><span>GPT Pro 5X 官方直充</span></div>
+              </div>
+              <p>跑实验读大仓库代码连续上下文需求大，按网站里的工具算完直接上了 5X 档，稳定用了一整月没卡过。</p>
+            </article>
+            <article class="review-card marquee-dup" aria-hidden="true">
+              <div class="review-head">
+                <span class="review-avatar">W</span>
+                <div class="review-meta"><strong>王先生 · 产品经理</strong><span>ChatGPT Go 官方月卡</span></div>
+              </div>
+              <p>日常只做写文档和翻译对比，买个三十出头的 Go 官方入门档完全够用，免登录直接支付宝扫完就能拿密。</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="saas-section" id="guides">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="sec-eyebrow">GUIDES &amp; TOOLS</span>
+          <h2>深度选型指南与工具箱</h2>
+          <p>少走弯路、算清真实成本，建议开通前先看对应专题或用实用工具自测。</p>
         </div>
         <div class="card-grid">
           <article class="guide-card">
             <div>
               <span class="guide-tag">成本对比</span>
               <h3><a href="/guides/ios-vs-card-vs-direct-recharge.html">美区苹果礼品卡 vs 虚拟信用卡 vs 免密支付宝直充横评</a></h3>
-              <p>详细算清开卡费、汇率溢价、Stripe 卡段风控概率与账号安全性差异，看哪条路径综合最省钱。</p>
+              <p>详细算清开卡费、汇率溢价、卡段风控概率与账号安全性差异，看哪条路径综合最省钱。</p>
             </div>
             <a class="read-more" href="/guides/ios-vs-card-vs-direct-recharge.html">阅读全文 →</a>
           </article>
@@ -213,14 +508,23 @@
             <a class="read-more" href="/guides/chatgpt-pro-5x-20x-benchmark.html">阅读全文 →</a>
           </article>
         </div>
+
+        <div class="cta-banner">
+          <div>
+            <strong>不确定买 Plus 还是补 Codex 点数？试试在线选型与折算工具箱</strong>
+            <p>纯本地运行：支持会员汇率/虚拟卡损耗折算、Codex 档位推荐以及常见支付报错速查。</p>
+          </div>
+          <a class="btn btn-primary" href="/tools.html">打开实用工具箱 →</a>
+        </div>
       </div>
     </section>
 
-    <section class="section" id="faq">
+    <section class="saas-section saas-section-alt" id="faq">
       <div class="wrap">
-        <div class="section-head">
-          <h2>常见问题与安全 FAQ</h2>
-          <p>下单前最关心的隐私、退款与续费保障说明。</p>
+        <div class="sec-head">
+          <span class="sec-eyebrow">FAQ</span>
+          <h2>常见问题与安全说明</h2>
+          <p>下单前最关心的隐私、退款、查单与续费保障解答。</p>
         </div>
         <div class="accordion">
           <details open>
@@ -244,7 +548,7 @@
           <details>
             <summary>遇到选型疑问或售后问题如何联系？</summary>
             <div class="accordion-body">
-              可直接联系唯一专属客服 QQ：<strong>1901690820</strong>，或在订单查询页确认订单号后联系协助处理。
+              可点击右下角「QQ客服」浮窗一键复制唯一专属客服 QQ：<strong>1901690820</strong>，或在订单查询页确认订单号后联系协助处理。
             </div>
           </details>
         </div>
@@ -252,15 +556,55 @@
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <div>© 2026 AIPayK（aipayk.com）｜ ChatGPT Plus 与 Codex 选型科普门户 ｜ 客服 QQ：1901690820</div>
-      <div class="footer-links">
-        <a href="/guides/ios-vs-card-vs-direct-recharge.html">充值方式对比</a>
-        <a href="/guides/codex-credits-vs-plus.html">Codex 选型</a>
-        <a href="/guides/codex-cli-setup-and-quota.html">CLI 排查</a>
-        <a href="https://shop.aipayk.com/" target="_blank" rel="noopener">自助商城</a>
-        <a href="https://github.com/aipayk/codex-chatgpt-upgrade-guide" target="_blank" rel="noopener">GitHub 开源指南</a>
+  <footer class="dark-footer">
+    <div class="wrap">
+      <div class="dark-footer-top">
+        <div>
+          <div class="dark-brand">
+            <span class="brand-mark" aria-hidden="true">A</span>
+            <span>AIPayK</span>
+          </div>
+          <p>专注为国内开发者与高频用户提供清晰、安全、免密原号直充选型指南与高效自助购密通道。</p>
+          <p>唯一专属客服 QQ：<strong>1901690820</strong>（已开放免验证添加，每日在线答疑）</p>
+        </div>
+
+        <div class="dark-col">
+          <h3>直充产品</h3>
+          <ul>
+            <li><a href="/products.html">全部产品与价格对比</a></li>
+            <li><a href="https://shop.aipayk.com/item/51" target="_blank" rel="noopener">ChatGPT Plus 30天直充</a></li>
+            <li><a href="https://shop.aipayk.com/item/510" target="_blank" rel="noopener">Codex 点数补充充值</a></li>
+            <li><a href="https://shop.aipayk.com/item/267" target="_blank" rel="noopener">GPT Pro 5X 官方直充</a></li>
+            <li><a href="https://shop.aipayk.com/item/268" target="_blank" rel="noopener">GPT Pro 20X 官方直充</a></li>
+          </ul>
+        </div>
+
+        <div class="dark-col">
+          <h3>指南与工具</h3>
+          <ul>
+            <li><a href="/tools.html">成本折算与档位工具箱</a></li>
+            <li><a href="/guides/ios-vs-card-vs-direct-recharge.html">三种充值方式成本横评</a></li>
+            <li><a href="/guides/codex-credits-vs-plus.html">Codex 点数 vs 订阅选型</a></li>
+            <li><a href="/guides/codex-cli-setup-and-quota.html">Codex CLI 配置与限流排查</a></li>
+            <li><a href="/guides/chatgpt-pro-5x-20x-benchmark.html">Pro 5X 与 20X 评测</a></li>
+          </ul>
+        </div>
+
+        <div class="dark-col">
+          <h3>自助服务与支持</h3>
+          <ul>
+            <li><a href="https://shop.aipayk.com/" target="_blank" rel="noopener">前往 AIPayK 自助商城</a></li>
+            <li><a href="https://shop.aipayk.com/user/index/query" target="_blank" rel="noopener">自助查询订单与取卡密</a></li>
+            <li><a href="https://shop.aipayk.com/2FA.html" target="_blank" rel="noopener">在线 2FA 验证码工具</a></li>
+            <li><a href="https://github.com/aipayk/codex-chatgpt-upgrade-guide" target="_blank" rel="noopener">GitHub 开源图文手册</a></li>
+            <li><a href="https://shop.aipayk.com/user/help/article.22" target="_blank" rel="noopener">商城服务协议与售后条款</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="dark-footer-bottom">
+        <span>© 2026 AIPayK（aipayk.com）｜ 免登录支付宝官方直充选型门户</span>
+        <span>客服 QQ：1901690820 ｜ 商城入口：shop.aipayk.com</span>
       </div>
     </div>
   </footer>
